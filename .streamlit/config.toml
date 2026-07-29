@@ -1,0 +1,23 @@
+# Disable Streamlit's source file watcher.
+#
+# The watcher tries to introspect the module path of EVERY imported package for
+# hot-reload. `transformers` (pulled in transitively by sentence-transformers)
+# lazily exposes hundreds of vision image-processors that `import torchvision`,
+# which we don't install — so the watcher spams "ModuleNotFoundError: torchvision"
+# tracebacks on startup. They are harmless noise; turning the watcher off removes
+# them. (Trade-off: no auto-rerun on source save — fine for a demo; restart to pick
+# up edits.)
+[server]
+fileWatcherType = "none"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+# DeepScholar visual identity — deep-tech indigo on a clean light canvas.
+[theme]
+primaryColor = "#6C5CE7"
+backgroundColor = "#F7F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2033"
+font = "sans serif"

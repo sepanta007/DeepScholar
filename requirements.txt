@@ -1,0 +1,41 @@
+# Core LLM and API
+anthropic>=0.15.0
+
+# RAG and Vector Storage
+chromadb>=0.4.0
+sentence-transformers>=3.0.0
+
+# MCP Server
+fastmcp>=2.0.0
+
+# PDF Processing
+PyMuPDF>=1.23.0
+
+# Search APIs
+arxiv>=1.4.0
+tavily-python>=0.1.0
+
+# Report generation
+matplotlib>=3.8.0
+
+# Utilities
+networkx>=3.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+requests>=2.31.0
+
+# UI
+streamlit>=1.28.0
+
+# Data Processing
+pandas>=2.0.0
+
+# Export
+reportlab>=4.0.0
+
+# Development
+ruff>=0.1.0
+mypy>=1.5.0
+black>=23.9.0
+isort>=5.12.0

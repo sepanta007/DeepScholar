@@ -1,0 +1,97 @@
+# ============================================================================
+# DeepScholar .gitignore
+# ============================================================================
+# This repo is split between DEV A (agent + RAG) and DEV B (tools + UI)
+# Currently only DEV A contributions are tracked
+#
+# ✅ INCLUDED: src/, ui/, scripts/, README.md, requirements.txt, .env.example
+# ❌ EXCLUDED: data/, .env, venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+
+# Data directories (not versioned - DEV-specific)
+data/papers/
+data/chroma_db/
+data/reports/
+data/logs/
+
+# Environment (secrets)
+.env
+.env.local
+.env.*.local
+
+# Project specific
+*.log
+*.jsonl
+
+#MD
+AGENT_TEST_SUMMARY.md
+TEST_SUMMARY.md
+
+# ============================================================================
+# FILES TO VERSION (DEV A):
+# ============================================================================
+# ✅ src/config.py
+# ✅ src/rag/*.py (chunking, embeddings, vector_store)
+# ✅ src/agent/*.py (prompts, planner, critic, orchestrator)
+# ✅ scripts/*.py (demo scripts)
+# ✅ CLAUDE.md, RAG_MODULE.md, AGENT_MODULE.md
+# ✅ requirements.txt, setup_dev.sh, .gitignore
+#
+# ============================================================================
+# FILES TO VERSION (DEV B):
+# ============================================================================
+# ✅ src/mcp_server/*.py (FastMCP server + tools)
+# ✅ src/pdf_pipeline/*.py (PDF download + extraction)
+# ✅ src/report/*.py (Markdown builder + PDF export)
+# ✅ ui/app.py (Streamlit real-time UI)
+# ✅ README.md, .env.example
+#
+# ============================================================================
+# FILES TO IGNORE (local/runtime):
+# ============================================================================
+# ❌ data/ (local runtime data: papers, chroma_db, reports, logs)
+# ❌ venv/ / .venv/ (local virtual env)
+# ❌ .env (secrets)
+# Run lock
+data/.agent.lock
